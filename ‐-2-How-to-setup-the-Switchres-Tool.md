@@ -38,7 +38,7 @@ Example
 
 Or just use this file (Edit if needed)
 
-swichres_global_path.reg
+[swichres_global_path.reg](https://github.com/Redemp/VideoAmp_wiki/blob/main/wiki_page_files/switchres/swichres_global_path.reg)
 
 You should create a Symbolic Link (Symlink) on Windows 10. 
 

@@ -1,6 +1,6 @@
 * Download and install [Display Driver Uninstaller (DDU)](https://www.guru3d.com/download/display-driver-uninstaller-download/)
 
-It's a tool you use in Safe Mode to completely uninstall old drivers when 
+It's a tool you use in Safe Mode to completely uninstalling drivers when 
 * Upgrading Drivers 
 * Switching to a new GPU
  

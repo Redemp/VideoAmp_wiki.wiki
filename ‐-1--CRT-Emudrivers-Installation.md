@@ -15,6 +15,8 @@ So lets run it down on how to do it correctly
 
 For newer GCN card I would recommend using the [CRT Emudriver & CRT Tools 2.0 beta 15 (Adrenalin 21.5.2 for GCN* cards) for Windows 10 64-bits (Latest Vulcan Driver)](https://discord.com/channels/1195710306077380668/1200112979610443816/1292564701670146068) 
 
+Credit to [psakhis](https://github.com/psakhis) for the updated drivers
+
 **Do not add any resolutions at all from VMMaker or setup any dummy monitor or anything like that.**
 
 * Only add One and Only one resolution to the VideoAMP

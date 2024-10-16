@@ -18,6 +18,8 @@ This is where the difference appears with the VideoAmp: the reprogramming of the
 
 # General guideline to make EDID emulation working
 
+## Cables and VGA port
+
 First, you need either a native VGA port on your computer (one that has E-DDC pins 12&15), or a special DisplayPort or HDMI converter that allows what is called "EDID passthrough". The "EDID passthrough" function means that EDID data is not processed or converted by the converter, it is directly forwarded to the VideoAmp E-DDC bus.
 
 Sadly, this function is not very common on most converters, even on those where it is advertised as being implemented. Specifically for DisplayPort the E-DDC bus must be converted to AUX bus by master/slave I2C components, which means some processing is done by the adapter, which can ruin the "EDID passthrough" function completly.
@@ -26,4 +28,35 @@ As of today, here are my tests results for 2 usually recommended DisplayPort ada
 - the StarTech DP2VGA2: only 384 bytes of EDID can be returned by the converter (up to 3+2x6=15 DTD using 2x CIA-861 extension blocks)
 - the CableDeconn DP to HDMI/VGA/DVI (not 4k): only 128 bytes EDID can be returned (maximum 3 DTD).
 
-My preference goes to HDMI2VGA adapters that you can modify yourself to get full EDID passthrough because the HDMI standard uses actually exactly the same E-DDC protocol has VGA, only pins are mapped differently (to 17 and 18).
+My preference goes to HDMI to VGA adapters that you can modify yourself to get full EDID passthrough because the HDMI standard uses actually exactly the same E-DDC protocol has VGA, only pins are mapped differently (to 17 and 18).
+The way to modify a HDMI to VGA converter is to wire directly the VGA pins to the HDMI pins, bypassing the converter chip. 
+Warning: not all HDMI to VGA converter's chips accept DDC bypassing.
+
+## Drivers
+
+Since EDID reading is performed by the GPU and reported by its driver back to the operating system, you must have installed proper drivers for your GPU.
+The default video driver of Windows will not read the EDID monitor information and simply return a "generic monitor" with VESA resolution like 640x480, 800x600 or 1024x768.
+Several users reported that modified driver (like old Windows 7 ATI patched driver) does not report the detection of the VideoAmp in the monitor properties of Windows. In this case, please try with the manufacturer driver to see if it solves the issue.
+
+# Some known limitations
+
+## Interlaced resolution
+
+Most modern GPU have dropped support for interlaced resolution. There is nothing we can do here, except complain to them about loosing this function.
+Some users reported that on Linux with modified AMD drivers you can still use interlaced resolutions.
+
+## Force a re-read of the EDID
+
+To force a refresh of the reading, you must force a plug-and-play event in the operating system, at the GPU driver level.
+
+One hardware and manual solution is to unplug and replug the VGA cable.
+
+Another software solution on Windows is to use either CRU's "restart" utility, or you can use the VideoAmp companion software to perform a gpu disable/enable operation on the device manager ("Video" tab). 
+
+On v4 boards, we added a hardware switch on the VGA input connector, which simulates a hardware unplug/replug and force re-detection of the board.
+
+## Maximum size of EDID
+
+As per discussion with ToastyX, author of Custom Resolution Utility, the AMD and NVIDIA drivers cannot read more than 7 CIA-861 extension blocks.
+This means only up to 50 detailled timing can be stored on the board.
+

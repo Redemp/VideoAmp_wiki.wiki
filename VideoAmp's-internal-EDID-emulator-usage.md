@@ -31,7 +31,7 @@ As of today, here are my tests results for 2 usually recommended DisplayPort ada
 My preference goes to HDMI to VGA adapters that you can modify yourself to get full EDID passthrough because the HDMI standard uses actually exactly the same E-DDC protocol has VGA, only pins are mapped differently (to 17 and 18).
 The way to modify a HDMI to VGA converter is to wire directly the VGA pins to the HDMI pins, bypassing the converter chip. 
 Warning: not all HDMI to VGA converter's chips accept DDC bypassing.
-![Example wiring for HDMI2VGA](images/Modified_HDMI2VGA.jpg)
+![Example wiring for HDMI2VGA](https://github.com/Redemp/VideoAmp_wiki/blob/main/wiki_page_files/images/Modified_HDMI2VGA.jpg)
 
 
 ## Drivers

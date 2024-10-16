@@ -40,7 +40,11 @@ Several users reported that modified driver (like old Windows 7 ATI patched driv
 
 ## Detailled timings and overlapping resolutions for GPU scaling
 
-When loading modelines into the board, you can define resolutions that have
+When loading modelines into the board, you can define resolutions that have identical vertical values (like same vertical number of lines to 240, vertical front and back porch), but different horizontal values (like 1280 or 320 pixel width).
+These overloaping resolutions will be available to you, but if you select for example a 320x240 resolution, the GPU will keep the actual signal value to 1280x240 (due to pixel clock limit), giving you black bars on the side of the screen.
+
+To make your GPU automatically fill the screen and apply hardware scaling, go to your GPU driver utility and find the "stretch to full screen" option that you have somewhere in the monitor parameters. This option exist on Intel, AMD and NVIDIA utilities.
+Doing this will allow you to use 320x240 desktop resolution, while the actual video signal is 1280x240. This is transparent to all your game and application.
 
 # Some known limitations
 

@@ -1,6 +1,7 @@
 Welcome to the VideoAmp Wiki Page
 
 This wiki page is a reference for how to setup the VideoAMP on a AMD gpu compatible with the CRT Emudrivers.
+To get started, start to read [Section 1](https://github.com/Redemp/VideoAmp_wiki/wiki/%E2%80%90-1--CRT-Emudrivers-Installation).
 
 The documentation for the Videoamp board is included in the software archive available here:
 - stable release: [VideoAmp.zip](https://drive.google.com/file/d/1ZzmloYyj6wAB0Dx-oAT1t-D87Z3fXOPz/view?usp=drive_link)

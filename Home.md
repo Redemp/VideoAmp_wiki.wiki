@@ -7,4 +7,4 @@ The documentation for the Videoamp board is included in the software archive ava
 - stable release: [VideoAmp.zip](https://drive.google.com/file/d/1ZzmloYyj6wAB0Dx-oAT1t-D87Z3fXOPz/view?usp=drive_link)
 - beta release: [VideoAmp_beta.zip](https://drive.google.com/file/d/1-kTwj7ER8e3g5vsIdfz407urg-eIwPCm/view?usp=drive_link)
 
-
+Details about the EDID emulator, and how to use it, is proposed in [EDID emulator explained](https://github.com/Redemp/VideoAmp_wiki/wiki/VideoAmp's-internal-EDID-emulator-usage)

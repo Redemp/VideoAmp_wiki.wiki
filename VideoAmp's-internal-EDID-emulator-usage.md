@@ -18,7 +18,7 @@ This is where the difference appears with the VideoAmp: the reprogramming of the
 
 # General guideline to make EDID emulation working
 
-## Cables and VGA port
+## Cables, HDMI and DP converters and VGA port
 
 First, you need either a native VGA port on your computer (one that has E-DDC pins 12&15), or a special DisplayPort or HDMI converter that allows what is called "EDID passthrough". The "EDID passthrough" function means that EDID data is not processed or converted by the converter, it is directly forwarded to the VideoAmp E-DDC bus.
 
@@ -31,6 +31,8 @@ As of today, here are my tests results for 2 usually recommended DisplayPort ada
 My preference goes to HDMI to VGA adapters that you can modify yourself to get full EDID passthrough because the HDMI standard uses actually exactly the same E-DDC protocol has VGA, only pins are mapped differently (to 17 and 18).
 The way to modify a HDMI to VGA converter is to wire directly the VGA pins to the HDMI pins, bypassing the converter chip. 
 Warning: not all HDMI to VGA converter's chips accept DDC bypassing.
+![Example wiring for HDMI2VGA](images/Modified_HDMI2VGA.jpg)
+
 
 ## Drivers
 

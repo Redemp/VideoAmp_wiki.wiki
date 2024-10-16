@@ -38,6 +38,10 @@ Since EDID reading is performed by the GPU and reported by its driver back to th
 The default video driver of Windows will not read the EDID monitor information and simply return a "generic monitor" with VESA resolution like 640x480, 800x600 or 1024x768.
 Several users reported that modified driver (like old Windows 7 ATI patched driver) does not report the detection of the VideoAmp in the monitor properties of Windows. In this case, please try with the manufacturer driver to see if it solves the issue.
 
+## Detailled timings and overlapping resolutions for GPU scaling
+
+When loading modelines into the board, you can define resolutions that have
+
 # Some known limitations
 
 ## Interlaced resolution
@@ -59,4 +63,13 @@ On v4 boards, we added a hardware switch on the VGA input connector, which simul
 
 As per discussion with ToastyX, author of Custom Resolution Utility, the AMD and NVIDIA drivers cannot read more than 7 CIA-861 extension blocks.
 This means only up to 50 detailled timing can be stored on the board.
+
+## Minimum pixel clock
+
+The pixel clock is the number of pixels a GPU need to "generate" per second for a given video mode.
+This pixel clock frequency appears in a modeline description as the first value of the modeline ([see wikipedia here](https://en.wikipedia.org/wiki/XFree86_Modeline))
+
+Modern GPUs cannot go lower than a threshold. For example Intel integrated GPUs cannot output video modes with pixel clock <10MHz.
+Also some standards like HDMI restrict to pixel clocks to be > 25MHz (while my tests shown you can actually go lower like 15MHz).
+
 

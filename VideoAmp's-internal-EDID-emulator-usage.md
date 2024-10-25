@@ -5,8 +5,8 @@ Then, your computer will try to read serial monitor identification data from a s
 
 The VideoAmp internal EDID emulator is meant to answer to this monitor idendication data like a standard "VGA monitor", which usually returns a detailled timing descriptor (called **DTD**) of what resolution is supposed to be used for a particular display.
 
-The VideoAmp EDID emulator is not based on a serial I2C EEPROM as most of the cheap solution that exist (like the "soft15kHz" dongle).
-It is based on software emulating directly by the onboard micro-controller (MCU) of a true E-DDC Video EEPROM with segment pointer and support for extra-large EDID content.
+The VideoAmp EDID emulator is not based on a serial I2C EEPROM as most of cheaper solutions that exist (like the "soft15kHz" dongle).
+It is based on software emulation directly by the onboard micro-controller (MCU) of a true E-DDC Video EEPROM with segment pointer and support for extra-large EDID content (see [E-DDC](https://en.wikipedia.org/wiki/Display_Data_Channel#E-DDC)).
 
 Internally, the videoamp uses a fast flash memory chip to store the EDID binary blob. When the EDID is read by the host computer given a segment value, the MCU will fetch the right segment page from the memory chip and return the EDID data accordingly. Thanks to this unique property, the EDID binary blob is not limited to 128bytes as most EDID emulators can do, and can be dynamically and quickly modified even without actually performing a slow I2C access. In the case of the VideoAmp, the flash memory can be updated from the USB serial bus in a fraction of a second.
 

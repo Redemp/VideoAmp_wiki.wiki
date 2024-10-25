@@ -38,8 +38,8 @@ Warning: not all HDMI to VGA converter's chips accept DDC bypassing.
 The EDID emulation does not depends on the operating system.
 Users using Windows 7, 10, 11, MacOS or Linux (even standard Linux) have reported getting working 15kHz signals for their Scart TV.
 
-The only known specificity on Linux is for interlaced resolutions. It seems like Linux has a different way of interpreting vertical timings compare to Windows and MacOS.
-If you plan to use interlaced videomodes (and if your gpu accept them), please enable the "2x Vert" option when you write your modelines into the flash memory of the VideoAmp.
+The only known specificity on Linux is for interlaced resolutions. It seems like Linux has a different way of interpreting vertical timings compare to Windows and MacOS and needs twice (2x) the valued to correctly interprets a DTD.
+If you plan to use interlaced videomodes on Linux (given your gpu accepts them), please enable the "2x VField" option when you write your modelines into the flash memory of the VideoAmp.
 
 ## Drivers
 

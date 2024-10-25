@@ -33,6 +33,13 @@ The way to modify a HDMI to VGA converter is to wire directly the VGA pins to th
 Warning: not all HDMI to VGA converter's chips accept DDC bypassing.
 ![Example wiring for HDMI2VGA](https://github.com/Redemp/VideoAmp_wiki/blob/main/wiki_page_files/images/Modified_HDMI2VGA.jpg)
 
+## Operating systems
+
+The EDID emulation does not depends on the operating system.
+Users using Windows 7, 10, 11, MacOS or Linux (even standard Linux) have reported getting working 15kHz signals for their Scart TV.
+
+The only known specificity on Linux is for interlaced resolutions. It seems like Linux has a different way of interpreting vertical timings compare to Windows and MacOS.
+If you plan to use interlaced videomodes (and if your gpu accept them), please enable the "2x Vert" option when you write your modelines into the flash memory of the VideoAmp.
 
 ## Drivers
 
@@ -89,14 +96,17 @@ This pixel clock frequency appears in a modeline description as the first value 
 
 Modern GPUs cannot go lower than a threshold. For example Intel integrated GPUs cannot output video modes with pixel clock <10MHz.
 Also some standards like HDMI restrict to pixel clocks to be > 25MHz (while my tests shown you can actually go lower like 15MHz).
-That limitation is usually solved by using super(wide) resolutions that have the same vertical number of lines and refresh ratebas their lowres equivalent (like 1280x240p@60Hz or 1920x240p@60Hz for a 240p@60Hz 15kHz signal). In that case you can either "stretch" in X the image in your emulator (MAME, supermodel or flycast have this option), or use the gpu scaling trick presented in previous section.
+That limitation is usually solved by using super(wide) resolutions that have the same vertical number of lines and refresh ratebas their lowres equivalent (like 1280x240p@60Hz or 1920x240p@60Hz for a 240p@60Hz 15kHz signal). 
 
-For example, GroovyMAME perfectly works stretching with super(wide) resolution and dynamic videomode switching on Windows 11, using the closest videomode reported in the EDID. Note that it can switch only amongs the resolutions loaded in your VideoAmp board and accepted by your gpu (maximum 50 different modelines with NVIDIA for example).
+In that case you can either "stretch" in X the image in your emulator (MAME, supermodel or flycast have this option), or use the gpu scaling trick presented in previous section.
 
- Depending on your games, usually 10x videomodes may be enough to cover most of your needs (like 200p@60Hz, 224p@60Hz, 240p@60Hz, 240p@58Hz, 256p@55Hz, etc.). Do not ever enable vertical stretch in Y to get clear pixels rendering, else you will experience blurry image.
+For example, GroovyMAME perfectly works by stretching picture in X to use super(wide)-resolutions, and dynamic videomode switching on Windows 11, using the closest videomode reported in the EDID. This is a actually handled by switchres lib internally.
+Please note that switchres can only switch amongs the resolutions loaded in your VideoAmp board, accepted by your gpu and reported to your OS (maximum 50 different modelines with NVIDIA for example).
 
-To allow dynamic switch, you have to allow system videomodes by disabling the configuration flag "lock system videomode"
+Depending on your games, usually 10x videomodes may be enough to cover most of your needs (like 200p@60Hz, 224p@60Hz, 240p@60Hz, 240p@58Hz, 256p@55Hz, etc.). Do not ever enable vertical stretch in Y to get clear pixels rendering, else you will experience blurry image.
 
-An example mame.ini file is provided as part of gameassets in the VideoAmp software archive.
+To allow dynamic resolution switching, you have to allow system videomodes by disabling the configuration parameter "lock system videomodes"
+
+An example mame.ini file for GroovyMAME is provided as part of gameassets in the VideoAmp software archive.
 
 

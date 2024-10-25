@@ -38,7 +38,7 @@ Warning: not all HDMI to VGA converter's chips accept DDC bypassing.
 
 Since EDID reading is performed by the GPU and reported by its driver back to the operating system, you must have installed proper drivers for your GPU.
 The default video driver of Windows will not read the EDID monitor information and simply return a "generic monitor" with VESA resolution like 640x480, 800x600 or 1024x768.
-Several users reported that modified driver (like old Windows 7 ATI patched driver) does not report the detection of the VideoAmp in the monitor properties of Windows. In this case, please try with the manufacturer driver to see if it solves the issue.
+Several users reported that modified drivers (like old Windows 7 ATI patched driver) does not report the detection of the VideoAmp in the monitor properties of Windows. In this case, please try with the manufacturer drivers to see if it solves the issue.
 
 ## Detailled timings and overlapping resolutions for GPU scaling
 
@@ -53,12 +53,12 @@ The problem is often solved by simply changing the refresh rate (here to 59.924H
 ![Switched to 240p signal](https://github.com/Redemp/VideoAmp_wiki/blob/main/wiki_page_files/images/WindowsAdvancedDisplaySettings2.png)
 
 When loading modelines into the board, you can define resolutions that have identical vertical values (like same vertical number of lines to 240, vertical front and back porch), but different horizontal values (like 1280 or 320 pixel width).
-These overloaping resolutions will be available to you, but if you select for example a 320x240 resolution, the GPU will keep the actual signal value to 1280x240 (due to pixel clock limit), giving you black bars on the side of the screen.
+These overlapping resolutions will be available to you, but if you select for example a 320x240 resolution, the GPU will keep the actual signal value to 1280x240 (due to pixel clock limit), giving you black vertical bars on each sides of the screen.
 
-To make your GPU automatically fill the screen and apply hardware scaling, go to your GPU driver utility and find the "stretch to full screen" option that you have somewhere in the monitor parameters. This option exist on Intel, AMD and NVIDIA utilities.
+To make your GPU automatically fill the screen and apply hardware scaling, go to your GPU driver utility and find the "stretch to full screen" option that you have somewhere in the monitor parameters. This option exists on Intel, AMD and NVIDIA utilities.
 ![example for Intel IGP](https://github.com/Redemp/VideoAmp_wiki/blob/main/wiki_page_files/images/IntelGPUscaling.png)
 
-Doing this will allow you to use 320x240 desktop resolution, while the actual video signal is 1280x240. This is transparent to all your game and application.
+Doing this will allow you to use 320x240 desktop resolution, while the actual video signal is 1280x240 (15kHz). This is transparent to all your game and application.
 
 # Some known limitations
 

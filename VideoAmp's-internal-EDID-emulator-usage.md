@@ -48,7 +48,7 @@ See for example below what I got from a user running Windows 10:
 
 ![Example owrong video signal](https://github.com/Redemp/VideoAmp_wiki/blob/main/wiki_page_files/images/WindowsAdvancedDisplaySettings.png)
 
-The problem is often solved by simply changing the video frequency:
+The problem is often solved by simply changing the refresh rate (here to 59.924Hz):
 
 ![Switched to 240p signal](https://github.com/Redemp/VideoAmp_wiki/blob/main/wiki_page_files/images/WindowsAdvancedDisplaySettings2.png)
 

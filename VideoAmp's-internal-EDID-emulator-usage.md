@@ -91,4 +91,10 @@ Modern GPUs cannot go lower than a threshold. For example Intel integrated GPUs 
 Also some standards like HDMI restrict to pixel clocks to be > 25MHz (while my tests shown you can actually go lower like 15MHz).
 That limitation is usually solved by using super(wide) resolutions that have the same vertical number of lines and refresh ratebas their lowres equivalent (like 1280x240p@60Hz or 1920x240p@60Hz for a 240p@60Hz 15kHz signal). In that case you can either "stretch" the image in your emulator, or use the gpu scaling trick presented in previous section.
 
+For example, GroovyMAME perfectly works with dynamic resolution switching on Windows 11 and using reported in the EDID. It just can switch only amongs the resolutions loaded in your VideoAmp board and accepted by your gpu (maximum 50 different modelines with NVIDIA for example).
+
+To allow dynamic switch, you have to allow system videomodes by disabling the configuration flag "lock system videomode"
+
+An example mame.ini file is provided as part of gameassets in the VideoAmp software archive.
+
 

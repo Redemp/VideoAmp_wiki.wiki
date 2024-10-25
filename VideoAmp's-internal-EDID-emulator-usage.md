@@ -82,16 +82,18 @@ On v4 boards, we added a hardware switch on the VGA input connector, which simul
 As per discussion with ToastyX, author of Custom Resolution Utility, the AMD and NVIDIA drivers cannot read more than 7 CIA-861 extension blocks.
 This means only up to 50 detailled timing can be stored on the board.
 
-## Minimum pixel clock
+## Minimum pixel clock, super resolutions (and why we need to stretch emulator image)
 
 The pixel clock is the number of pixels a GPU need to "generate" per second for a given video mode.
 This pixel clock frequency appears in a modeline description as the first value of the modeline ([see wikipedia here](https://en.wikipedia.org/wiki/XFree86_Modeline))
 
 Modern GPUs cannot go lower than a threshold. For example Intel integrated GPUs cannot output video modes with pixel clock <10MHz.
 Also some standards like HDMI restrict to pixel clocks to be > 25MHz (while my tests shown you can actually go lower like 15MHz).
-That limitation is usually solved by using super(wide) resolutions that have the same vertical number of lines and refresh ratebas their lowres equivalent (like 1280x240p@60Hz or 1920x240p@60Hz for a 240p@60Hz 15kHz signal). In that case you can either "stretch" the image in your emulator, or use the gpu scaling trick presented in previous section.
+That limitation is usually solved by using super(wide) resolutions that have the same vertical number of lines and refresh ratebas their lowres equivalent (like 1280x240p@60Hz or 1920x240p@60Hz for a 240p@60Hz 15kHz signal). In that case you can either "stretch" in X the image in your emulator (MAME, supermodel or flycast have this option), or use the gpu scaling trick presented in previous section.
 
-For example, GroovyMAME perfectly works with dynamic resolution switching on Windows 11 and using reported in the EDID. It just can switch only amongs the resolutions loaded in your VideoAmp board and accepted by your gpu (maximum 50 different modelines with NVIDIA for example).
+For example, GroovyMAME perfectly works stretching with super(wide) resolution and dynamic videomode switching on Windows 11, using the closest videomode reported in the EDID. Note that it can switch only amongs the resolutions loaded in your VideoAmp board and accepted by your gpu (maximum 50 different modelines with NVIDIA for example).
+
+ Depending on your games, usually 10x videomodes may be enough to cover most of your needs (like 200p@60Hz, 224p@60Hz, 240p@60Hz, 240p@58Hz, 256p@55Hz, etc.). Do not ever enable vertical stretch in Y to get clear pixels rendering, else you will experience blurry image.
 
 To allow dynamic switch, you have to allow system videomodes by disabling the configuration flag "lock system videomode"
 

@@ -45,6 +45,7 @@ If you plan to use interlaced videomodes on Linux (given your gpu accepts them),
 
 Since EDID reading is performed by the GPU and reported by its driver back to the operating system, you must have installed proper drivers for your GPU.
 The default video driver of Windows will not read the EDID monitor information and simply return a "generic monitor" with VESA resolution like 640x480, 800x600 or 1024x768.
+
 Several users reported that modified drivers (like old Windows 7 ATI patched driver) does not report the detection of the VideoAmp in the monitor properties of Windows. In this case, please try with the manufacturer drivers to see if it solves the issue.
 
 ## Detailled timings and overlapping resolutions for GPU scaling

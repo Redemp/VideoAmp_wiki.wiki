@@ -89,7 +89,7 @@ On v4 boards, we added a hardware switch on the VGA input connector, which simul
 
 As per discussion with ToastyX, author of Custom Resolution Utility, the AMD and NVIDIA drivers cannot read more than 7 CIA-861 extension blocks.
 
-This means only up to 50 detailled timing descriptors can be stored on the board and read back by the respective driver. If you put more than 50 DTD, the added DTD will not be read by the driver, while being correctly present in the EDID blob.
+This means only up to 50 detailled timing descriptors can be stored on the board and read back by the respective driver. If you put more than 50 DTDs, the additionnal DTDs will not be read by the driver, while being correctly present in the EDID blob.
 
 ## Minimum pixel clock, super resolutions (and why we need to stretch emulator image)
 

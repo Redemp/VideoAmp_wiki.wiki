@@ -103,12 +103,12 @@ That limitation is usually solved by using super(wide) resolutions that have the
 
 In that case you can either "stretch" in X the image in your emulator (MAME, supermodel or flycast have this option), or use the gpu scaling trick presented in previous section.
 
-For example, GroovyMAME perfectly works by stretching picture in X to use super(wide)-resolutions, and dynamic videomode switching on Windows 11, using the closest videomode reported in the EDID. This is a actually handled by switchres lib internally.
+For example, GroovyMAME perfectly works by stretching picture in X to use super(wide)-resolutions, and dynamic videomode switching on Windows 11, using the closest videomode reported in the EDID. This is actually handled by switchres library internally.
 Please note that switchres can only switch amongs the resolutions loaded in your VideoAmp board, accepted by your gpu and reported to your OS (maximum 50 different modelines with NVIDIA for example).
 
 Depending on your games, usually 10x videomodes may be enough to cover most of your needs (like 200p@60Hz, 224p@60Hz, 240p@60Hz, 240p@58Hz, 256p@55Hz, etc.). Do not ever enable vertical stretch in Y to get clear pixels rendering, else you will experience blurry image.
 
-To allow dynamic resolution switching, you have to allow system videomodes by disabling the configuration parameter "lock system videomodes"
+To allow dynamic resolution switching, you have to allow system videomodes by disabling the configuration parameter "lock system videomodes". 
 
 An example mame.ini file for GroovyMAME is provided as part of gameassets in the VideoAmp software archive.
 

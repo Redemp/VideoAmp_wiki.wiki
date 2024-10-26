@@ -98,7 +98,8 @@ This pixel clock frequency appears in a modeline description as the first value 
 
 Modern GPUs cannot go lower than a threshold. For example Intel integrated GPUs cannot output video modes with pixel clock <10MHz.
 Also some standards like HDMI restrict to pixel clocks to be > 25MHz (while my tests shown you can actually go lower like 15MHz).
-That limitation is usually solved by using super(wide) resolutions that have the same vertical number of lines and refresh ratebas their lowres equivalent (like 1280x240p@60Hz or 1920x240p@60Hz for a 240p@60Hz 15kHz signal). 
+
+That limitation is usually solved by using super(wide) resolutions that have the same vertical number of lines and refresh rates based on their lowres equivalent (like 1280x240p@60Hz or 1920x240p@60Hz for a 240p@60Hz 15kHz signal). 
 
 In that case you can either "stretch" in X the image in your emulator (MAME, supermodel or flycast have this option), or use the gpu scaling trick presented in previous section.
 

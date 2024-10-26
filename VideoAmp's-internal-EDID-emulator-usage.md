@@ -70,9 +70,9 @@ Doing this will allow you to use 320x240 desktop resolution, while the actual vi
 
 # Some known limitations
 
-## Interlaced resolution
+## Interlaced videomodes/resolutions
 
-Most modern GPU have dropped support for interlaced resolution. There is nothing we can do here, except complain to them about loosing this function.
+Most modern GPU have dropped support for interlaced resolutions. There is nothing we can do here, except complain to them about loosing this function.
 Some users reported that on Linux with modified AMD drivers you can still use interlaced resolutions.
 
 ## Force a re-read of the EDID

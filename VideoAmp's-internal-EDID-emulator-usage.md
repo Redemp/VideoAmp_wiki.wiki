@@ -3,7 +3,7 @@
 When you plug the VideoAmp board VGA input to your host computer, the VGA RGB lines of the VideoAmp will pull some current from the host PC, thanks to RGB lines 75ohm impedance, which triggers a plug-and-play event for detection by your computer.
 Then, your computer will try to read serial monitor identification data from a serial EEPROM through pin 12 and 15 of the VGA, what is called the DDC bus, which is actually an I2C bus with 100kb maximum speed.
 
-The VideoAmp internal EDID emulator is meant to answer to this monitor idendication data like a standard "VGA monitor", which usually returns a detailled timing descriptor (called [**DTD**](https://en.wikipedia.org/wiki/Extended_Display_Identification_Data#Detailed_Timing_Descriptor)) of what resolution is supposed to be used for a particular display.
+The VideoAmp internal EDID emulator is meant to answer to this monitor identification data like a standard "VGA monitor", which usually returns a detailled timing descriptor (called [**DTD**](https://en.wikipedia.org/wiki/Extended_Display_Identification_Data#Detailed_Timing_Descriptor)) of what resolution is supposed to be used for a particular display.
 
 The VideoAmp EDID emulator is not based on a serial I2C EEPROM as most of cheaper solutions that exist (like the "soft15kHz" dongle).
 It is based on software emulation directly by the onboard micro-controller (MCU) of a true E-DDC Video EEPROM with segment pointer and support for extra-large EDID content (see [E-DDC](https://en.wikipedia.org/wiki/Display_Data_Channel#E-DDC)).

@@ -65,6 +65,7 @@ These overlapping resolutions will be available to you, but if you select for ex
 
 To make your GPU automatically fill the screen and apply hardware scaling, go to your GPU driver utility and find the "stretch to full screen" option that you have somewhere in the monitor parameters. This option exists on Intel, AMD and NVIDIA utilities.
 ![example for Intel IGP](https://github.com/Redemp/VideoAmp_wiki/blob/main/wiki_page_files/images/IntelGPUscaling.png)
+![example for NVidia](https://github.com/Redemp/VideoAmp_wiki/blob/main/wiki_page_files/images/NVidiaGPUscaling.png)
 
 Doing this will allow you to use 320x240 desktop resolution, while the actual video signal is 1280x240 (15kHz). This is transparent to all your game and application.
 

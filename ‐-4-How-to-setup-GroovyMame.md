@@ -15,7 +15,7 @@ to
 
 You should create a Symbolic Link (Symlink) on Windows 10. 
 
-So you create a Symlink from `C:\switchres\switchres.ini to \Retroarch`
+So you create a Symlink from `C:\switchres\switchres.ini to \GroovyMame`
 
 Makes life easier without multiple copies of swichres.ini all over the place.
 

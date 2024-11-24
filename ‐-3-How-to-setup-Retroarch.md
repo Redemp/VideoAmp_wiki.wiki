@@ -1,4 +1,4 @@
-Main Menu->Settings->Video-CRT Switchres
+* Main Menu->Settings->Video-CRT Switchres
 
 
 These are the settings you need to have in Retroarch.

@@ -23,7 +23,7 @@ Save the file
 
 ***
 
-Now that you have switchres in `c:\swichres` you can call it globally from any folder by doing this
+Now that you have switchres in `c:\switchres` you can call it globally from any folder by doing this
 
 Regedit:
 

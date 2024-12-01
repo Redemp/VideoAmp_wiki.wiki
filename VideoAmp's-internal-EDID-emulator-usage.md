@@ -28,7 +28,7 @@ As of today, here are my tests results for 2 usually recommended DisplayPort ada
 - the StarTech DP2VGA2: only 384 bytes of EDID can be returned by the converter (up to 3+2x6=15 DTD using 2x CIA-861 extension blocks)
 - the CableDeconn DP to HDMI/VGA/DVI (not 4k): only 128 bytes EDID can be returned (maximum 3 DTD).
 
-My preference goes to HDMI to VGA adapters that you can modify yourself to get full EDID passthrough because the HDMI standard uses actually exactly the same E-DDC protocol as VGA, only pins are mapped differently (to 17 and 18).
+My preference goes to HDMI to VGA adapters that you can modify yourself to get full EDID passthrough because the HDMI standard uses actually exactly the same E-DDC protocol as VGA, only pins are mapped differently (to 15 and 16).
 The way to modify a HDMI to VGA converter is to wire directly the VGA pins to the HDMI pins, and bypassing the converter chip by cutting the traces on the pcb.
 Warning: not all HDMI to VGA converter's chips accept DDC bypassing.
 ![Example wiring for HDMI2VGA](https://github.com/Redemp/VideoAmp_wiki/blob/main/wiki_page_files/images/Modified_HDMI2VGA.jpg)

@@ -76,10 +76,10 @@ It combines several CRT-friendly functions in one board:
 </details>
 
 ## VideoAmp V5.2 overhead view
-![VideoAmp V5.2 overhead view](https://github.com/Redemp/Redemp-Batocera-CRT-Script-wiki-repository/blob/main/wiki_page/VideoAMP_images/videoamp-v5.2-overhead-view.png?raw=1)
+![VideoAmp V5.2 overhead view](https://github.com/Redemp/VideoAmp_wiki/blob/main/wiki_page_files/VideoAMP_images/videoamp-v5.2-overhead-view.png?raw=1)
 
 ## VideoAmp V5.2 underside view
-![VideoAmp V5.2 underside view](https://github.com/Redemp/Redemp-Batocera-CRT-Script-wiki-repository/blob/main/wiki_page/VideoAMP_images/videoamp-v5.2-underside-view.png?raw=1)
+![VideoAmp V5.2 underside view](https://github.com/Redemp/VideoAmp_wiki/blob/main/wiki_page_files/VideoAMP_images/videoamp-v5.2-underside-view.png?raw=1)
 ---
 
 ## Important Clarification - VideoAmp Is Not a Scaler
@@ -218,7 +218,7 @@ Designed to better support simultaneous output use, such as SCART OUT and VGA OU
 This can be useful if you want to feed a CRT through SCART while also keeping the VGA output connected for pass-through, monitoring, capture, testing, or EDID-related use.
 
 ## VideoAmp V5.2 Pro model overhead view
-![VideoAmp V5.2 Pro model overhead view](https://github.com/Redemp/Redemp-Batocera-CRT-Script-wiki-repository/blob/main/wiki_page/VideoAMP_images/videoamp-v5.2-pro-overhead-view.png?raw=1)
+![VideoAmp V5.2 Pro model overhead view](https://github.com/Redemp/VideoAmp_wiki/blob/main/wiki_page_files/VideoAMP_images/videoamp-v5.2-pro-overhead-view.png?raw=1)
 
 ---
 
@@ -226,7 +226,7 @@ This can be useful if you want to feed a CRT through SCART while also keeping th
 
 The V5.2 board has several connection options. On the regular model, the outputs should generally be treated as different wiring options, not as a normal multi-output video splitter. The Pro model is better suited for simultaneous output use, as described above.
 
-![VideoAmp V5.2 side view - RGBS output, VGA output, USB power, DC power](https://github.com/Redemp/Redemp-Batocera-CRT-Script-wiki-repository/blob/main/wiki_page/VideoAMP_images/videoamp-v5.2-side-rgbs-vga-output-power.png?raw=1)
+![VideoAmp V5.2 side view - RGBS output, VGA output, USB power, DC power](https://github.com/Redemp/VideoAmp_wiki/blob/main/wiki_page_files/VideoAMP_images/videoamp-v5.2-side-rgbs-vga-output-power.png?raw=1)
 
 ### Connector / Control Overview
 
@@ -263,7 +263,7 @@ This area contains several important jumpers and helper connectors:
 - VGA 5V jumper
 - Keyboard emulation pin header
 
-![VideoAmp V5.2 close-up - sync, keyboard, VGA jumpers, GunCon connector](https://github.com/Redemp/Redemp-Batocera-CRT-Script-wiki-repository/blob/main/wiki_page/VideoAMP_images/videoamp-v5.2-closeup-sync-keyboard-vga-jumpers.png?raw=1)
+![VideoAmp V5.2 close-up - sync, keyboard, VGA jumpers, GunCon connector](https://github.com/Redemp/VideoAmp_wiki/blob/main/wiki_page_files/VideoAMP_images/videoamp-v5.2-closeup-sync-keyboard-vga-jumpers.png?raw=1)
 
 ### Sync Polarity
 
@@ -296,7 +296,7 @@ Important:
 
 This side of the board contains the RGBS screw terminal, DIP switches, RGB gain pots, audio input routing, and the extension connector area.
 
-![VideoAmp V5.2 close-up - DIP switches, RGB gains, RGBS output and audio](https://github.com/Redemp/Redemp-Batocera-CRT-Script-wiki-repository/blob/main/wiki_page/VideoAMP_images/videoamp-v5.2-closeup-dip-switches-rgb-gains-audio.png?raw=1)
+![VideoAmp V5.2 close-up - DIP switches, RGB gains, RGBS output and audio](https://github.com/Redemp/VideoAmp_wiki/blob/main/wiki_page_files/VideoAMP_images/videoamp-v5.2-closeup-dip-switches-rgb-gains-audio.png?raw=1)
 
 ### RGBS Output
 
@@ -328,7 +328,7 @@ The 3.5 mm audio jack is routed to the SCART output.
 
 The L/R swap jumper area allows channel routing to be corrected if left and right audio are reversed.
 
-![VideoAmp V5.2 close-up - audio input and JammaMia/MegaAdapter connector](https://github.com/Redemp/Redemp-Batocera-CRT-Script-wiki-repository/blob/main/wiki_page/VideoAMP_images/videoamp-v5.2-closeup-audio-jammamia-adapter.png?raw=1)
+![VideoAmp V5.2 close-up - audio input and JammaMia/MegaAdapter connector](https://github.com/Redemp/VideoAmp_wiki/blob/main/wiki_page_files/VideoAMP_images/videoamp-v5.2-closeup-audio-jammamia-adapter.png?raw=1)
 
 ---
 
@@ -346,7 +346,7 @@ VGA 5V jumper, if supported by the source device
 
 For a stable setup, USB or the DC input is usually the cleanest option.
 
-![VideoAmp V5.2 close-up - USB-C and DC 5V power inputs](https://github.com/Redemp/Redemp-Batocera-CRT-Script-wiki-repository/blob/main/wiki_page/VideoAMP_images/videoamp-v5.2-closeup-usb-dc-power-inputs.png?raw=1)
+![VideoAmp V5.2 close-up - USB-C and DC 5V power inputs](https://github.com/Redemp/VideoAmp_wiki/blob/main/wiki_page_files/VideoAMP_images/videoamp-v5.2-closeup-usb-dc-power-inputs.png?raw=1)
 
 ---
 
@@ -1198,17 +1198,17 @@ Try:
 
 ## Image Gallery
 
-![VideoAmp V5.2 angled view - SCART, RGBS, DIP and gain side](https://github.com/Redemp/Redemp-Batocera-CRT-Script-wiki-repository/blob/main/wiki_page/VideoAMP_images/videoamp-v5.2-angled-scart-rgbs-dip-side.png?raw=1)
+![VideoAmp V5.2 angled view - SCART, RGBS, DIP and gain side](https://github.com/Redemp/VideoAmp_wiki/blob/main/wiki_page_files/VideoAMP_images/videoamp-v5.2-angled-scart-rgbs-dip-side.png?raw=1)
 
-![VideoAmp V5.2 angled view - VGA input, GunCon and SCART side](https://github.com/Redemp/Redemp-Batocera-CRT-Script-wiki-repository/blob/main/wiki_page/VideoAMP_images/videoamp-v5.2-angled-vga-in-guncon-scart-side.png?raw=1)
+![VideoAmp V5.2 angled view - VGA input, GunCon and SCART side](https://github.com/Redemp/VideoAmp_wiki/blob/main/wiki_page_files/VideoAMP_images/videoamp-v5.2-angled-vga-in-guncon-scart-side.png?raw=1)
 
-![VideoAmp V5.2 angled view - power and VGA pass-through side](https://github.com/Redemp/Redemp-Batocera-CRT-Script-wiki-repository/blob/main/wiki_page/VideoAMP_images/videoamp-v5.2-angled-power-vga-passthrough-side.png?raw=1)
+![VideoAmp V5.2 angled view - power and VGA pass-through side](https://github.com/Redemp/VideoAmp_wiki/blob/main/wiki_page_files/VideoAMP_images/videoamp-v5.2-angled-power-vga-passthrough-side.png?raw=1)
 
-![VideoAmp V5.2 side view - audio input and RGBS output](https://github.com/Redemp/Redemp-Batocera-CRT-Script-wiki-repository/blob/main/wiki_page/VideoAMP_images/videoamp-v5.2-side-audio-rgbs-output.png?raw=1)
+![VideoAmp V5.2 side view - audio input and RGBS output](https://github.com/Redemp/VideoAmp_wiki/blob/main/wiki_page_files/VideoAMP_images/videoamp-v5.2-side-audio-rgbs-output.png?raw=1)
 
-![VideoAmp V5.2 side view - GunCon, SCART and JammaMia/MegaAdapter connector](https://github.com/Redemp/Redemp-Batocera-CRT-Script-wiki-repository/blob/main/wiki_page/VideoAMP_images/videoamp-v5.2-side-guncon-scart-jammamia-adapter.png?raw=1)
+![VideoAmp V5.2 side view - GunCon, SCART and JammaMia/MegaAdapter connector](https://github.com/Redemp/VideoAmp_wiki/blob/main/wiki_page_files/VideoAMP_images/videoamp-v5.2-side-guncon-scart-jammamia-adapter.png?raw=1)
 
-![VideoAmp V5.2 side view - VGA input and keyboard emulation header](https://github.com/Redemp/Redemp-Batocera-CRT-Script-wiki-repository/blob/main/wiki_page/VideoAMP_images/videoamp-v5.2-side-vga-input-keyboard-emu.png?raw=1)
+![VideoAmp V5.2 side view - VGA input and keyboard emulation header](https://github.com/Redemp/VideoAmp_wiki/blob/main/wiki_page_files/VideoAMP_images/videoamp-v5.2-side-vga-input-keyboard-emu.png?raw=1)
 
 ---
 

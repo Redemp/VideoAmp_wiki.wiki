@@ -113,6 +113,10 @@ STL 3D files for a VideoAmp case enclosure are available here:
 
 ➡️ [VideoAmp STL case files](https://drive.google.com/file/d/1YUTl2u67dwrsd4I-dXCSrpOxB97NLclg/view?usp=drivesdk)
 
+STL 3D files for a DP2VGA and VGA2S-Video/AV case enclosure are available here:
+
+➡️ [Adapters STL case files](https://drive.google.com/file/d/1-CgrCP0XoyzC6A1r3VY8uWvZ0XcjxnUZ/view?usp=sharing)
+
 ---
 
 ## 📝 Notes

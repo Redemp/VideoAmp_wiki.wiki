@@ -2,12 +2,11 @@
 
 Welcome to the **VideoAmp Wiki**.
 
-This wiki collects information about the **VideoAmp** board, its companion application, optional EDID features, and related CRT workflows.
+This wiki collects hardware documentation for **VideoAmp**, **DP2VGA**, and the **VGA to S-Video and CVBS Encoder (VGA2AV)**, together with the VideoAmp companion application, optional EDID features, and related CRT workflows. The hardware is not tied to a particular operating system or emulation platform.
 
 VideoAmp is mainly an analog RGB interface for CRT use. It can provide RGB video amplification, sync handling, optional frequency protection, SCART/RGBS/VGA output options, optional EDID functionality, and extra helper features such as GunCon / GunCon2 sync support.
 
-> **Important:** VideoAmp is not a scaler, downscaler, or transcoder.  
-> The PC/GPU must still output a correct CRT-compatible video mode.
+> **Important:** None of these three products performs scan-rate conversion. VideoAmp handles analog RGB and sync, DP2VGA converts DisplayPort to analog RGB, and VGA2AV encodes native 15 kHz RGB to S-Video or Composite. The source must already output compatible CRT timings.
 
 ---
 
@@ -19,6 +18,8 @@ VideoAmp is mainly an analog RGB interface for CRT use. It can provide RGB video
   - [1. VideoAmp - VGA / Analog RGB CRT Interface](#1-videoamp---vga--analog-rgb-crt-interface)
   - [2. VideoAmp's Internal EDID Emulator Usage](#2-videoamps-internal-edid-emulator-usage)
   - [3. VideoAmp with CRT Emudriver and Switchres on Windows](#3-videoamp-with-crt-emudriver-and-switchres-on-windows)
+  - [4. DP2VGA - DisplayPort to VGA DAC (njz3)](#4-dp2vga---displayport-to-vga-dac-njz3)
+  - [5. VGA to S-Video and CVBS Encoder (njz3)](#5-vga-to-s-video-and-cvbs-encoder-njz3)
 - [💾 Software Downloads](#-software-downloads)
 - [🧩 3D Printed Case Files](#-3d-printed-case-files)
 - [📝 Notes](#-notes)
@@ -29,11 +30,19 @@ VideoAmp is mainly an analog RGB interface for CRT use. It can provide RGB video
 
 ## 📌 Start Here
 
-New users should start with the main VideoAmp overview page:
+Start with the documentation for the hardware you intend to use:
 
-➡️ [VideoAmp - VGA / Analog RGB CRT Interface with Sync Protection and Optional EDID](https://github.com/Redemp/VideoAmp_wiki/wiki/VideoAmp-%E2%80%90-VGA---Analog-RGB-CRT-Interface-with-Sync-Protection-and-Optional-EDID)
+| Product | Main purpose | Documentation |
+|---|---|---|
+| **VideoAmp / V5.2 Pro** | Analog RGB interface, sync handling, amplification, frequency protection and optional EDID | [VideoAmp - VGA / Analog RGB CRT Interface with Sync Protection and Optional EDID](https://github.com/Redemp/VideoAmp_wiki/wiki/VideoAmp-%E2%80%90-VGA---Analog-RGB-CRT-Interface-with-Sync-Protection-and-Optional-EDID) |
+| **DP2VGA** | Active DisplayPort-to-VGA conversion with EDID passthrough | [DP2VGA - DisplayPort to VGA DAC (njz3)](https://github.com/Redemp/VideoAmp_wiki/wiki/DP2VGA-%E2%80%90-DisplayPort-to-VGA-DAC-%28njz3%29) |
+| **VGA2AV (AD723)** | Native 15 kHz RGB to S-Video and Composite (CVBS) encoding | [VGA to S-Video and CVBS Encoder (njz3)](https://github.com/Redemp/VideoAmp_wiki/wiki/VGA-to-S%E2%80%90Video-and-CVBS-Encoder-%28njz3%29) |
 
-That page explains what VideoAmp is, what it is not, what the connectors do, how the V5.2 / V5.2 Pro models differ, how the optional EDID feature fits into different workflows, and how VideoAmp can be used with arcade monitors, RGB SCART TVs, Batocera, GroovyArcade, CRT Emudriver, and external transcoders/encoders.
+VideoAmp was designed by Bandicoot and njz3. DP2VGA and VGA2AV were developed by njz3.
+
+The three products can be used independently or together. A compatible native VGA source does not require a DAC. VideoAmp is optional before the encoder, but adds configurable horizontal frequency protection when enabled. The DP2VGA can supply the encoder with 5 V through VGA pin 9 in its normal USB-powered configuration. VideoAmp supplies its own 5 V through its VGA pass-through port when powered appropriately.
+
+For simultaneous SCART and VGA pass-through use, request the VideoAmp V5.2 Pro when ordering. See the individual pages for compatible signals, power arrangements and jumper settings.
 
 ---
 
@@ -96,6 +105,22 @@ RetroArch / GroovyMAME / standalone games
 
 ---
 
+### 4. DP2VGA - DisplayPort to VGA DAC (njz3)
+
+➡️ [DP2VGA - DisplayPort to VGA DAC (njz3)](https://github.com/Redemp/VideoAmp_wiki/wiki/DP2VGA-%E2%80%90-DisplayPort-to-VGA-DAC-%28njz3%29)
+
+This page describes the RTD2166-CG-based DAC, low pixel clock and interlaced video operation, EDID passthrough, power options, programming interface, enclosure and ordering information.
+
+---
+
+### 5. VGA to S-Video and CVBS Encoder (njz3)
+
+➡️ [VGA to S-Video and CVBS Encoder (njz3)](https://github.com/Redemp/VideoAmp_wiki/wiki/VGA-to-S%E2%80%90Video-and-CVBS-Encoder-%28njz3%29)
+
+This page describes the AD723-based encoder, PAL/NTSC selection, Luma Trap, frequency tuning, RGBHV/RGBS configuration, power options, enclosure and ordering information.
+
+---
+
 ## 💾 Software Downloads
 
 The VideoAmp companion app, firmware, readme, and related documentation are included in the software archives available from the official JammaMia / VideoAmp releases:
@@ -103,7 +128,7 @@ The VideoAmp companion app, firmware, readme, and related documentation are incl
 - [VideoAmp stable release](https://github.com/njz3/jammamia/releases/tag/Videoamp_stable)
 - [VideoAmp beta release](https://github.com/njz3/jammamia/releases/tag/Videoamp_beta)
 
-Use the stable release unless you specifically need a newer beta feature or have been asked to test a beta build.
+Use the stable release unless you specifically need a newer beta feature or have been asked to test a beta build. These releases are for VideoAmp; do not assume that they contain firmware or update tools for DP2VGA or VGA2AV.
 
 ---
 

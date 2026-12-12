@@ -6,18 +6,20 @@ The **VideoAmp** is a VGA-based analog RGB interface designed by **Bandicoot** a
 
 In a typical setup this means connecting to an arcade CRT monitor or an RGB SCART CRT television. However, VideoAmp can also be used as a clean RGB/sync interface before another compatible analog device, such as a Component video transcoder or an S-Video/Composite encoder, as long as that device accepts the signal type and scan rate being sent to it.
 
+For sources with DisplayPort rather than native analog VGA, the [DP2VGA - DisplayPort to VGA DAC (njz3)](https://github.com/Redemp/VideoAmp_wiki/wiki/DP2VGA-%E2%80%90-DisplayPort-to-VGA-DAC-%28njz3%29) can provide RGBHV to VideoAmp. For S-Video or Composite output, the [VGA to S-Video and CVBS Encoder (njz3)](https://github.com/Redemp/VideoAmp_wiki/wiki/VGA-to-S%E2%80%90Video-and-CVBS-Encoder-%28njz3%29) (VGA2AV) can be connected to VideoAmp or directly to a compatible RGB source. Neither adapter is required for all installations.
+
 It combines several CRT-friendly functions in one board:
 
 - RGB video amplification for arcade monitor input levels
 - VGA RGBHV input
 - Combined sync output for arcade / SCART use
 - Selectable sync polarity
-- Horizontal frequency protection filters
+- Configurable horizontal frequency protection filters covering all video outputs when enabled
 - Optional lowpass video filter for noisy video / EMC-noise troubleshooting (V5.2+)
 - Optional EDID emulation for 15 kHz, 24 kHz, 31 kHz, and super-resolution modes
 - RGB SCART output for consumer CRT TVs and compatible SCART RGB devices
 - RGBS output for arcade monitors and compatible RGBS devices
-- VGA pass-through / EDID output with RGBHV or RGB + combined sync options
+- VGA pass-through / EDID output with RGBHV or RGB + combined sync options and 5 V supplied by VideoAmp on VGA pin 9
 - Useful before compatible external transcoders / encoders that accept SCART RGB, RGBS, or VGA/RGBHV input
 - GunCon / GunCon2 sync support
 - Optional simple keyboard emulation
@@ -33,16 +35,19 @@ It combines several CRT-friendly functions in one board:
 - [Why This Matters for Batocera CRT Setups](#why-this-matters-for-batocera-crt-setups)
   - [Optional EDID Use in Batocera](#optional-edid-use-in-batocera)
 - [Basic Signal Flow](#basic-signal-flow)
+  - [Using VideoAmp with the DP2VGA](#using-videoamp-with-the-dp2vga)
 - [V5.2 and Pro Model Render Notes](#v52-and-pro-model-render-notes)
 - [Board Connectors and Controls](#board-connectors-and-controls)
   - [Connector / Control Overview](#connector--control-overview)
 - [Close-Up: Sync, GunCon, Keyboard Emulation, VGA Options](#close-up-sync-guncon-keyboard-emulation-vga-options)
 - [Close-Up: DIP Switches, RGB Gain, RGBS Output and Audio](#close-up-dip-switches-rgb-gain-rgbs-output-and-audio)
 - [Power Inputs](#power-inputs)
+  - [Powering VideoAmp and Connected Devices](#powering-videoamp-and-connected-devices)
 - [DIP Switches and Frequency Protection](#dip-switches-and-frequency-protection)
 - [EDID Emulation](#edid-emulation)
   - [Important Batocera Note](#important-batocera-note)
-  - [Optional Single-Resolution EDID for Boot Messages](#optional-single-resolution-edid-for-boot-messages)
+  - [Optional Single-Resolution EDID for Boot / Default Display](#optional-single-resolution-edid-for-boot--default-display)
+  - [EDID Passthrough with the DP2VGA](#edid-passthrough-with-the-dp2vga)
   - [Windows / CRT Emudriver / VMMaker Note](#windows--crt-emudriver--vmmaker-note)
 - [Companion App](#companion-app)
   - [Optional Lowpass Video Filter (V5.2+)](#optional-lowpass-video-filter-v52)
@@ -60,6 +65,7 @@ It combines several CRT-friendly functions in one board:
 - [RetroArch Notes](#retroarch-notes)
 - [SCART TV Usage](#scart-tv-usage)
 - [Using VideoAmp Before External Transcoders / Encoders](#using-videoamp-before-external-transcoders--encoders)
+  - [Using the njz3 AD723 Encoder](#using-the-njz3-ad723-encoder)
 - [Arcade Monitor Usage](#arcade-monitor-usage)
 - [PC CRT / 31 kHz Usage](#pc-crt--31-khz-usage)
 - [Adapter Compatibility](#adapter-compatibility)
@@ -69,6 +75,7 @@ It combines several CRT-friendly functions in one board:
 - [BIOS / Boot Screen Behavior](#bios--boot-screen-behavior)
 - [DOS and Very Old OS Limitations](#dos-and-very-old-os-limitations)
 - [Troubleshooting](#troubleshooting)
+  - [No picture or power on a downstream AD723 encoder](#no-picture-or-power-on-a-downstream-ad723-encoder)
 - [Pros](#pros)
 - [Cons / Limitations](#cons--limitations)
 - [Image Gallery](#image-gallery)
@@ -115,8 +122,7 @@ The EDID feature should be understood as optional. It is useful in some workflow
 
 A good way to summarize it:
 
-> VideoAmp does not convert the signal after the fact.  
-> It helps the PC generate the correct signal in the first place.
+> VideoAmp does not change the scan rate of the incoming video. Its optional EDID can help the source identify compatible modes, while its analog circuitry handles RGB levels and sync.
 
 For downstream conversion options, see the Batocera CRT Script page: [Recommended Adapters, Sync Solutions & Transcoders](https://github.com/ZFEbHVUE/Batocera-CRT-Script/wiki/Recommended-Adapters,-Sync-Solutions-&-Transcoders).
 
@@ -195,6 +201,32 @@ VideoAmp
 
 Because the board does not buffer or scale frames, it should not add scaler/frame-buffer latency.
 
+### Using VideoAmp with the DP2VGA
+
+The [DP2VGA - DisplayPort to VGA DAC (njz3)](https://github.com/Redemp/VideoAmp_wiki/wiki/DP2VGA-%E2%80%90-DisplayPort-to-VGA-DAC-%28njz3%29) is an active digital-to-analog converter based on the Realtek RTD2166-CG. It converts DisplayPort video to analog VGA RGBHV without scaling the video or changing the scan rate. VideoAmp then provides the analog RGB interface, sync handling and configurable frequency protection for the appropriate output.
+
+```text
+Compatible DisplayPort source
+        |
+    DisplayPort
+        |
+    njz3 DP2VGA <--- 5 V USB-C power
+        |
+    VGA RGBHV
+        |
+    VideoAmp <--- separate 5 V power (USB or DC IN)
+        |
+        +--> RGB SCART OUT -> compatible RGB SCART CRT
+        +--> RGBS OUT -> compatible arcade monitor
+        +--> VGA OUT -> compatible VGA CRT or external encoder/transcoder
+```
+
+These branches are alternative output paths. Refer to the V5.2 and Pro model notes below before using multiple outputs simultaneously. Connect audio separately from the PC; the DP2VGA's VGA output does not carry audio.
+
+The DP2VGA supports low pixel clocks, progressive and interlaced CRT modes and downstream EDID passthrough. The actual modes available still depend on the GPU, driver, monitor profile and complete signal path. Neither device performs scan-rate conversion.
+
+See the dedicated DP2VGA page for tested timings, power and EDID details. Other DACs may be suitable if their capabilities match the source and display.
+
 ---
 
 ## V5.2 and Pro Model Render Notes
@@ -203,9 +235,9 @@ The images below show the **VideoAmp V5.2** board and the **VideoAmp V5.2 Pro mo
 
 According to the developer note from **njz3**, the Pro model uses the same external connector layout as the regular V5.2 model. The main visible internal difference is that the Pro model has **three amplifier stages in the middle instead of one**.
 
-In practice, this means the Pro model is better suited for using more than one output at the same time.
+Only the Pro model has the additional amplification specifically intended for simultaneous use of SCART OUT and the VGA pass-through port.
 
-On the regular model, the outputs should generally be treated as alternative connection options rather than outputs intended for simultaneous use. On the Pro model, the additional amplifier stages allow the board to drive both the **SCART OUT** and the **VGA OUT / Passthrough with EDID** at the same time, without the same risk of signal-level drop or visible degradation from loading the video signal.
+On the regular model, if the **VGA OUT / Passthrough with EDID** port is being used, it is highly recommended to leave **SCART OUT** disconnected. Only the Pro model has the additional amplifier stages for driving both ports simultaneously without the same risk of signal-level drop or visible degradation from loading the video signal.
 
 So the simple difference is:
 
@@ -214,10 +246,15 @@ Regular V5.2:
 Best used as one active output path at a time.
 
 V5.2 Pro:
-Designed to better support simultaneous output use, such as SCART OUT and VGA OUT at the same time.
+Designed for simultaneous SCART OUT and VGA pass-through use.
 ```
 
+> [!IMPORTANT]
+> If you intend to use SCART OUT and the VGA pass-through port simultaneously, explicitly request the **VideoAmp V5.2 Pro model when ordering**. The additional amplification is a Pro-only hardware feature, not a setting that can be enabled in firmware.
+
 This can be useful if you want to feed a CRT through SCART while also keeping the VGA output connected for pass-through, monitoring, capture, testing, or EDID-related use.
+
+Another possible use of the V5.2 Pro is to feed an RGB SCART CRT from SCART OUT and the [VGA to S-Video and CVBS Encoder (njz3)](https://github.com/Redemp/VideoAmp_wiki/wiki/VGA-to-S%E2%80%90Video-and-CVBS-Encoder-%28njz3%29) from VGA OUT configured for RGBHV. Both outputs carry the same source timing; they are not independent video modes. Verify the downstream RGB and sync levels, termination, power configuration and scan-rate compatibility. With the regular V5.2, leave SCART OUT disconnected when using the VGA pass-through port.
 
 ## VideoAmp V5.2 Pro model overhead view
 ![VideoAmp V5.2 Pro model overhead view](https://github.com/Redemp/VideoAmp_wiki/blob/main/wiki_page_files/VideoAMP_images/videoamp-v5.2-pro-overhead-view.png?raw=1)
@@ -226,7 +263,7 @@ This can be useful if you want to feed a CRT through SCART while also keeping th
 
 ## Board Connectors and Controls
 
-The V5.2 board has several connection options. On the regular model, the outputs should generally be treated as different wiring options, not as a normal multi-output video splitter. The Pro model is better suited for simultaneous output use, as described above.
+The V5.2 board has several connection options. On the regular model, treat the outputs as alternative wiring options. In particular, simultaneous use of SCART OUT and the VGA pass-through port is not recommended on the regular model; request the Pro model if this is required.
 
 ![VideoAmp V5.2 side view - RGBS output, VGA output, USB power, DC power](https://github.com/Redemp/VideoAmp_wiki/blob/main/wiki_page_files/VideoAMP_images/videoamp-v5.2-side-rgbs-vga-output-power.png?raw=1)
 
@@ -238,7 +275,7 @@ The V5.2 board has several connection options. On the regular model, the outputs
 | **USB / USB-C** | USB connection for the companion app and power, depending on setup. |
 | **VGA IN** | Main VGA input from the PC/GPU. This is RGBHV input. |
 | **VGA +5V jumper** | Allows common 5V connection from the VGA plug when supported. Use with care and only when your setup supports it. |
-| **VGA OUT / Passthrough with EDID** | VGA output path used mainly for pass-through or optional EDID-style setups. Depending on jumper configuration, it can be used as normal VGA/RGBHV or as RGB with combined sync on the VGA sync pin. This is not a scaler output. |
+| **VGA OUT / Passthrough with EDID** | VGA output path used mainly for pass-through or optional EDID-style setups. Depending on jumper configuration, it can be used as normal VGA/RGBHV or as RGB with combined sync on the VGA sync pin. VideoAmp supplies 5 V on VGA pin 9 through this port to compatible downstream equipment, including when VideoAmp is powered by its own USB or DC input. This is not a scaler output. |
 | **VGA OUT HSYNC jumper** | Selects what appears on VGA output pin 13: original HSync for RGBHV-style output, or combined CSync for RGB + sync use over the VGA connector, depending on jumper position. |
 | **SYNC POL** | Selects the combined CSync polarity. Use the position required by your monitor/chassis. |
 | **SYNC OK LED** | Lights when the selected filter accepts the current horizontal frequency and sync is allowed through. |
@@ -279,7 +316,7 @@ The VGA output can expose either the original HSync or the combined CSync on the
 
 This means the VGA output can be used as a normal RGBHV-style output, or as RGB with combined sync over the VGA connector for compatible downstream hardware.
 
-This can be useful for special pass-through, EDID-related setups, monitoring, capture, or feeding a compatible external transcoder/encoder. It does not turn the VGA output into a scaler or transcoder.
+This can be useful for special pass-through, EDID-related setups, monitoring, capture, or feeding a compatible external transcoder/encoder. Horizontal frequency protection applies to this output in either sync configuration when protection is enabled in firmware or through the onboard jumpers. It does not turn the VGA output into a scaler or transcoder.
 
 ### GunCon / GunCon2 Sync
 
@@ -350,6 +387,41 @@ For a stable setup, USB or the DC input is usually the cleanest option.
 
 ![VideoAmp V5.2 close-up - USB-C and DC 5V power inputs](https://github.com/Redemp/VideoAmp_wiki/blob/main/wiki_page_files/VideoAMP_images/videoamp-v5.2-closeup-usb-dc-power-inputs.png?raw=1)
 
+### Powering VideoAmp and Connected Devices
+
+VideoAmp itself supplies 5 V on VGA pin 9 of its **VGA OUT / Passthrough with EDID port**, including when powered by its own USB or DC IN supply. The incoming VGA signal does not need to carry 5 V for this output to supply power. This allows a compatible downstream encoder to receive power from VideoAmp, provided the supply and jumper configuration are suitable. The DP2VGA also provides 5 V on its own VGA output in its normal USB-powered configuration.
+
+| Device | Power recommendation |
+|---|---|
+| DP2VGA | Suitable 5 V USB-C supply; normal USB-powered configuration |
+| VideoAmp | Suitable 5 V supply through USB, DC IN or the VGA power input, as supported by the source and jumper configuration |
+| AD723 encoder connected to VideoAmp VGA pass-through | VGA pin 9 power with `JVGA_VCC` closed, or separate suitable 5 V USB-C power with `JVGA_VCC` open |
+
+For example, VideoAmp can power a downstream encoder from its own 5 V supply, even when the source DAC does not provide suitable VGA pin 9 power:
+
+```text
+Compatible analog RGBHV source
+        |
+    VideoAmp VGA IN
+        |
+    VideoAmp <--- 5 V USB or DC IN supply
+        |
+    VGA pass-through (RGBHV + 5 V on pin 9)
+        |
+    AD723 encoder (JVGA_VCC closed)
+```
+
+Powering VideoAmp from a source VGA pin 9 is an alternate arrangement only where the source and board configuration support it. A single supply for all three boards is not specified; confirm the total load and jumper settings with the developer before using that arrangement.
+
+With the regular VideoAmp V5.2, it is highly recommended to leave SCART OUT disconnected when using the VGA pass-through port. If both outputs are needed simultaneously, explicitly order the V5.2 Pro, which has the extra amplification for this purpose.
+
+The DP2VGA also offers an alternate VGA-side supply configuration via `J_POWER`. Do not use its USB power input at the same time in that configuration. Follow the DP2VGA board instructions for the exact revision.
+
+> [!WARNING]
+> Disconnect power before changing jumpers. Do not connect independent 5 V supplies together through VGA pin 9 or backfeed the DAC, GPU or other equipment. 5 V power output on VGA pin 9 is available only through the VideoAmp VGA pass-through port. Ensure the chosen source and power path can supply the total current required by the connected devices. A maximum current rating for the complete chain is not specified here.
+
+See the [DP2VGA - DisplayPort to VGA DAC (njz3)](https://github.com/Redemp/VideoAmp_wiki/wiki/DP2VGA-%E2%80%90-DisplayPort-to-VGA-DAC-%28njz3%29) and [VGA to S-Video and CVBS Encoder (njz3)](https://github.com/Redemp/VideoAmp_wiki/wiki/VGA-to-S%E2%80%90Video-and-CVBS-Encoder-%28njz3%29) pages for their respective power instructions.
+
 ---
 
 ## DIP Switches and Frequency Protection
@@ -358,7 +430,7 @@ VideoAmp includes configurable horizontal frequency protection.
 
 This is one of the most important safety features of the board.
 
-If the incoming horizontal frequency is outside the selected range, VideoAmp can block the sync signal from reaching the CRT. Without sync, the monitor should not lock onto the unsafe signal.
+When frequency protection is enabled in firmware or through the onboard jumpers, it applies to **all video outputs**, including SCART OUT, RGBS outputs and VGA OUT / Passthrough with EDID. This also applies when the VGA output is set to original HSync rather than combined CSync. If the incoming horizontal frequency is outside the selected range, VideoAmp blocks the sync signal from reaching the CRT. Without sync, the monitor should not lock onto the out-of-range signal. The filter checks horizontal frequency only; it does not establish that vertical refresh, sync levels or other timing parameters are safe.
 
 ### DIP Switch Functions
 
@@ -394,6 +466,9 @@ Typical default-style filter values from the VideoAmp readme:
 The **SYNC OK** LED should light when the selected filter accepts the current horizontal frequency.
 
 If the board is powered but the CRT has no image, this LED is an important troubleshooting clue.
+
+> [!WARNING]
+> Frequency protection must be enabled in firmware or through the onboard jumpers, and the selected range must match the connected CRT. It applies to all video outputs, including VGA pass-through with original HSync selected. Protection is not a substitute for configuring the source for CRT-safe timings.
 
 ---
 
@@ -435,6 +510,19 @@ Examples:
 
 This is a convenience feature only. It is not required for normal Batocera operation, and it is not an upgrade over software that already handles EDID/modelines properly.
 
+### EDID Passthrough with the DP2VGA
+
+The [DP2VGA - DisplayPort to VGA DAC (njz3)](https://github.com/Redemp/VideoAmp_wiki/wiki/DP2VGA-%E2%80%90-DisplayPort-to-VGA-DAC-%28njz3%29) supports EDID passthrough from compatible downstream VGA equipment. When VideoAmp's optional EDID emulator is enabled, the GPU can read its display identification data through the DAC over DisplayPort.
+
+```text
+Video path: GPU -> DisplayPort -> DP2VGA -> VGA -> VideoAmp -> CRT
+EDID path:  GPU <- DisplayPort <- DP2VGA <- VGA DDC <- VideoAmp
+```
+
+The CRT does not need to provide its own EDID for VideoAmp to advertise its configured EDID. This is particularly useful for RGB SCART and arcade CRTs that do not provide VGA-style display identification.
+
+Hardware EDID and operating-system EDID overrides are separate mechanisms. A software stack such as CRT Emudriver/VMMaker or a Linux CRT mode-setting workflow may already manage display modes. VideoAmp EDID is optional in those setups. Neither EDID nor a DAC guarantees safe boot modes or forces the source to accept a modeline.
+
 ### Windows / CRT Emudriver / VMMaker Note
 
 For **Windows** with a supported **AMD dGPU** using **CRT Emudriver**, **VMMaker** is normally the recommended tool for EDID emulation, modelist generation, CRT-safe mode installation, and CRT Emudriver / Switchres integration.
@@ -474,7 +562,7 @@ VMMaker / Switchres workflows
 
 It should not be generalized to stock Windows drivers, NVIDIA, Intel, or Linux/Batocera setups.
 
-For the full Windows workflow, see the dedicated VideoAmp wiki pages linked near the bottom of this page.
+For the full Windows workflow, see the [consolidated optional EDID guide](https://github.com/Redemp/VideoAmp_wiki/wiki/VideoAmp-with-CRT-Emudriver-and-Switchres-on-Windows-%E2%80%90-Optional-EDID-Workflow).
 
 ### What EDID Can Do
 
@@ -953,7 +1041,34 @@ Important checks:
 - VideoAmp does not convert the signal to Component, S-Video, or Composite by itself. The downstream device performs that conversion.
 - If using a 15 kHz-only CRT or encoder/transcoder, keep VideoAmp frequency protection configured accordingly.
 
-For examples of compatible adapter categories and related hardware, see: [Recommended Adapters, Sync Solutions & Transcoders](https://github.com/ZFEbHVUE/Batocera-CRT-Script/wiki/Recommended-Adapters,-Sync-Solutions-&-Transcoders).
+For examples of compatible adapter categories and related hardware, see: [Recommended Adapters, Sync Solutions & Transcoders](https://github.com/ZFEbHVUE/Batocera-CRT-Script/wiki/Recommended-Adapters,-Sync-Solutions-&-Transcoders) (Batocera-specific reference).
+
+### Using the njz3 AD723 Encoder
+
+The [VGA to S-Video and CVBS Encoder (njz3)](https://github.com/Redemp/VideoAmp_wiki/wiki/VGA-to-S%E2%80%90Video-and-CVBS-Encoder-%28njz3%29) (VGA2AV) is an S-Video and Composite (CVBS) encoder developed for native CRT timings. It accepts native 15 kHz analog RGB with RGBHV or appropriately configured RGBS sync. VideoAmp can be placed before it when VideoAmp's analog interface or output options are needed.
+
+```text
+Native VGA / DVI-I analog or DP2VGA
+        |
+    VideoAmp VGA IN
+        |
+    VideoAmp VGA OUT (RGBHV)
+        |
+    njz3 AD723 encoder <--- VGA pin 9 or separate 5 V USB-C power
+        |
+    S-Video or Composite (CVBS)
+        |
+    Compatible CRT TV
+```
+
+- Use a native 15 kHz source and a PAL/NTSC selection matching the actual source timings and CRT capabilities.
+- For RGBHV, select original HSync at VideoAmp VGA OUT and keep the encoder in its normal separate-sync configuration. If using RGBS instead, follow the encoder's `J_VSYNC` instructions and confirm compatible sync levels.
+- Use suitable VGA-level RGB and correct termination. Do not feed amplified arcade-level RGB directly into the encoder. A passive connector adapter does not correct incompatible RGB or sync levels.
+- Close `JVGA_VCC` when powering the encoder through the VideoAmp VGA pass-through port with a suitable 5 V source. Leave `JVGA_VCC` open when using the encoder's own USB-C power input. See [Powering VideoAmp and Connected Devices](#powering-videoamp-and-connected-devices).
+- On the regular V5.2, leave SCART OUT disconnected when using VGA pass-through. For simultaneous SCART and VGA output, request the Pro model when ordering.
+- Enable VideoAmp frequency protection in firmware or through the onboard jumpers and select the correct 15 kHz range. Protection covers VGA pass-through in both sync configurations, as well as the other video outputs. Always ensure the GPU itself is producing safe 15 kHz timings.
+
+VideoAmp is not required if the source already provides suitable RGBHV. The DP2VGA can connect directly to the AD723 encoder and, in that direct arrangement, can also supply the encoder's power through VGA pin 9 when configured as documented in the respective pages.
 
 ---
 
@@ -1014,7 +1129,7 @@ Possible general paths:
 ```text
 Native VGA -> VideoAmp
 DVI-I to VGA -> VideoAmp
-DisplayPort to VGA with EDID passthrough -> VideoAmp
+DP2VGA or compatible DisplayPort-to-VGA DAC with EDID passthrough -> VideoAmp
 HDMI to VGA with proper EDID passthrough -> VideoAmp
 ```
 
@@ -1098,7 +1213,7 @@ Do not assume every PC will show a CRT-safe BIOS screen. For 15 kHz-only CRTs, k
 
 ## DOS and Very Old OS Limitations
 
-VideoAmp relies on EDID / plug-and-play behavior.
+VideoAmp’s optional EDID function relies on the source reading EDID / plug-and-play data. Its analog RGB and sync functions do not require an EDID-aware operating system.
 
 Very old DOS-era software and hardware may not use EDID in the same way modern operating systems and GPU drivers do.
 
@@ -1181,6 +1296,8 @@ This enables the lowpass filter inside the THS7375 video amplifier and limits vi
 
 If the lowpass filter helps, treat that as a useful clue. The real cause may still be outside the VideoAmp, such as a noisy power supply or bad capacitors.
 
+For suspected high-frequency EMI/RFI, try clip-on ferrite cores around the complete cable after checking routing and shielding. They do not break an electrical ground loop. For confirmed audio ground-loop hum, suitable audio isolation may be needed; inexpensive inline analog transformers may reduce volume or affect frequency response and distortion. Never disconnect protective earth to eliminate interference.
+
 ### Image is horizontally squeezed or has borders
 
 This is common with super resolutions.
@@ -1206,6 +1323,17 @@ Try:
 - A smaller EDID with fewer modelines
 - Another GPU/output
 
+The DP2VGA supports downstream EDID passthrough. If the hardware EDID is not detected, check power on both boards, VGA DDC wiring and DisplayPort connection. A lit HPD indicator does not guarantee successful EDID communication.
+
+### No picture or power on a downstream AD723 encoder
+
+- Confirm the encoder is receiving suitable 5 V power. If using VGA pin 9 power, connect it through VideoAmp's VGA pass-through port and close `JVGA_VCC`. If using a separate USB-C supply for the encoder, leave `JVGA_VCC` open. Check the source and power jumper configuration.
+- Confirm a 15 kHz source timing and the correct PAL/NTSC selection.
+- Check VideoAmp VGA OUT is configured for RGBHV, or confirm the encoder's `J_VSYNC` configuration if using RGBS.
+- Confirm appropriate RGB levels, input termination and sync levels. Do not use an unattenuated arcade-level RGB output.
+- If a regular V5.2 has both SCART and VGA pass-through connected, disconnect SCART OUT to rule out signal loading. Use the Pro model if both ports are required simultaneously.
+- Check that frequency protection is enabled and configured for the intended 15 kHz signal.
+
 ---
 
 ## Pros
@@ -1214,7 +1342,9 @@ Try:
 - RGB amplification for arcade monitor levels
 - Combined sync output
 - Selectable sync polarity
-- Configurable 15/24/31 kHz protection filters
+- Configurable 15/24/31 kHz protection filters covering all video outputs when enabled
+- Own 5 V supply on VGA pass-through pin 9
+- Simultaneous SCART and VGA pass-through output on the V5.2 Pro
 - Optional lowpass video filter for difficult/noisy setups
 - RGB SCART output
 - RGBS arcade monitor output
@@ -1234,6 +1364,8 @@ Try:
 ## Cons / Limitations
 
 - Not a scaler or downscaler
+- Horizontal frequency filtering does not validate vertical refresh, voltage levels or every timing parameter
+- Simultaneous SCART and VGA pass-through is not recommended on regular V5.2
 - Not a transcoder; external hardware is required for Component, S-Video, or Composite conversion
 - Does not magically make every GPU output every mode
 - Requires correct CRT-safe modelines
@@ -1321,7 +1453,7 @@ The VideoAmp EDID function is optional and normally not required because Batocer
 
 ### Can I use it with DisplayPort or HDMI?
 
-For general VideoAmp EDID experiments, native VGA is the simplest path. DisplayPort/HDMI-to-VGA adapters must pass EDID correctly if you want to use the VideoAmp EDID function.
+VideoAmp accepts analog RGB, not digital video directly. Native VGA is the simplest path. The [DP2VGA - DisplayPort to VGA DAC (njz3)](https://github.com/Redemp/VideoAmp_wiki/wiki/DP2VGA-%E2%80%90-DisplayPort-to-VGA-DAC-%28njz3%29) provides DisplayPort-to-VGA conversion and downstream EDID passthrough. Other DisplayPort/HDMI-to-VGA adapters must support the required timings and pass EDID correctly if you want to use the VideoAmp EDID function.
 
 For **Batocera / GroovyArcade with supported AMD dGPUs/APUs**, do **not** use HDMI as the CRT output path. Use native analog output if available, or a supported DisplayPort-to-VGA DAC.
 
@@ -1351,6 +1483,18 @@ VideoAmp can provide SCART RGB, RGBS, or VGA/RGBHV-style output depending on the
 
 VideoAmp itself does not perform the Component, S-Video, or Composite conversion. The external transcoder/encoder does that part.
 
+### Can VideoAmp power the VGA2AV encoder?
+
+Yes. VideoAmp supplies 5 V on VGA pass-through pin 9 from its own supply. Close the encoder's `JVGA_VCC` for this arrangement, use a cable carrying pin 9 and leave the encoder USB-C power disconnected. Alternatively, open `JVGA_VCC` and power the encoder separately. Confirm the required current and do not connect independent supplies together. See [VGA to S-Video and CVBS Encoder (njz3)](https://github.com/Redemp/VideoAmp_wiki/wiki/VGA-to-S%E2%80%90Video-and-CVBS-Encoder-%28njz3%29).
+
+### Can I use SCART and VGA pass-through simultaneously?
+
+Request the V5.2 Pro when ordering. Only the Pro model has the extra amplification intended for simultaneous SCART and VGA use. On regular V5.2, leave SCART OUT disconnected when using VGA pass-through.
+
+### Does frequency protection apply to VGA pass-through?
+
+Yes, when enabled through firmware or onboard jumpers, including with original HSync selected. It applies to all video outputs. It does not validate every timing parameter or convert scan rates.
+
 ### What does the Lowpass video filter option do?
 
 On VideoAmp V5.2 and newer boards, the companion app includes an optional **Lowpass video filter** setting.
@@ -1374,14 +1518,15 @@ Yes. VideoAmp improves safety, but it does not replace correct setup and CRT-saf
 - [VideoAmp internal EDID emulator explanation](https://github.com/Redemp/VideoAmp_wiki/wiki/VideoAmp's-internal-EDID-emulator-usage)
 - [VideoAmp / JammaMia GitHub releases](https://github.com/njz3/jammamia/releases)
 
+### Related Hardware
+
+- [DP2VGA - DisplayPort to VGA DAC (njz3)](https://github.com/Redemp/VideoAmp_wiki/wiki/DP2VGA-%E2%80%90-DisplayPort-to-VGA-DAC-%28njz3%29)
+- [VGA to S-Video and CVBS Encoder (njz3)](https://github.com/Redemp/VideoAmp_wiki/wiki/VGA-to-S%E2%80%90Video-and-CVBS-Encoder-%28njz3%29)
+
 ### Windows / CRT Emudriver / Switchres Guides
 
 - [VideoAmp Wiki Home](https://github.com/Redemp/VideoAmp_wiki/wiki)
-- [CRT Emudrivers Installation](https://github.com/Redemp/VideoAmp_wiki/wiki/%E2%80%90-1--CRT-Emudrivers-Installation)
-- [How to setup the Switchres Tool](https://github.com/Redemp/VideoAmp_wiki/wiki/%E2%80%90-2-How-to-setup-the-Switchres-Tool)
-- [How to setup RetroArch](https://github.com/Redemp/VideoAmp_wiki/wiki/%E2%80%90-3-How-to-setup-Retroarch)
-- [How to setup GroovyMAME](https://github.com/Redemp/VideoAmp_wiki/wiki/%E2%80%90-4-How-to-setup-GroovyMame)
-- [How to use Switchres to launch games](https://github.com/Redemp/VideoAmp_wiki/wiki/%E2%80%90-5-How-to-use-switchres-to-launch-games)
+- [VideoAmp with CRT Emudriver and Switchres on Windows ‐ Optional EDID Workflow](https://github.com/Redemp/VideoAmp_wiki/wiki/VideoAmp-with-CRT-Emudriver-and-Switchres-on-Windows-%E2%80%90-Optional-EDID-Workflow)
 
 ### Batocera CRT Script
 

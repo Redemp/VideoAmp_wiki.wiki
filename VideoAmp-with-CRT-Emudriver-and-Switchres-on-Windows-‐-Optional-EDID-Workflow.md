@@ -36,6 +36,7 @@
 - [9. Batch File Quoting Notes](#9-batch-file-quoting-notes)
 - [Troubleshooting](#troubleshooting)
 - [Quick FAQ](#quick-faq)
+- [Availability and Ordering](#availability-and-ordering)
 - [External Links](#external-links)
 
 </details>
@@ -631,6 +632,31 @@ A normal workflow can be:
 VMMaker installs the correct CRT modes
 Switchres / GroovyMAME / RetroArch select modes when launching content
 ```
+
+---
+
+## Availability and Ordering
+
+**njz3** and **Bandicoot** design and build the VideoAmp.
+
+| Model | Price in Europe (excluding shipping) |
+|---|---:|
+| VideoAmp V5.2 (standard) | **€45** |
+| VideoAmp V5.2 Pro | **€55** |
+
+**njz3** confirmed these prices on **22 December 2026**.
+
+### How to Order
+
+To place an order, contact **njz3** using either of the [methods he lists on Arcade-Projects](https://www.arcade-projects.com/threads/vga-video-amplifier-board-for-arcade-monitor-with-sync-filter.24936/post-511211).
+
+- **Discord** · Send a private message to `njz3`.
+- **Email** · Write to `videoamp dot info at gmail.com`.
+
+Include your country and the model you want. Ask njz3 to confirm availability and the total cost including shipping. If you live outside the EU, check whether import fees or customs duties apply.
+
+> [!IMPORTANT]
+> If you plan to use **SCART OUT and VGA pass-through at the same time**, explicitly request the **VideoAmp V5.2 Pro** when ordering. Only the Pro has the extra amplification for both outputs. With the regular **V5.2**, leave SCART OUT disconnected when using VGA pass-through.
 
 ---
 
